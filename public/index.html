@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Radar de Leads Locais</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <div class="orb orb-large"></div>
+      <div class="orb orb-small"></div>
+      <section class="topbar">
+        <div>
+          <p class="brand">Dayvth Costa <span>Web Designer</span></p>
+          <p class="eyebrow">Radar de prospeccao local</p>
+          <h1>Encontre negocios que <span>precisam de site</span>.</h1>
+        </div>
+        <div class="source-pill"><span></span> Disponivel - resposta 24h</div>
+      </section>
+
+      <section class="intro-strip">
+        <p>Busque por nicho e bairro, veja oportunidades organizadas em portugues e fale com os melhores leads antes da concorrencia.</p>
+        <strong>Fonte gratuita: OpenStreetMap</strong>
+      </section>
+
+      <section class="search-panel">
+        <label>
+          Nicho
+          <select id="niche">
+            <option value="barbers">Barbearias</option>
+            <option value="dentists">Dentistas</option>
+            <option value="clinics">Clínicas</option>
+            <option value="restaurants">Restaurantes</option>
+            <option value="salons">Salões</option>
+            <option value="lawyers">Advogados</option>
+            <option value="real_estate">Imobiliárias</option>
+            <option value="garages">Oficinas</option>
+            <option value="pet_shops">Pet shops</option>
+          </select>
+        </label>
+        <label>
+          Cidade ou bairro
+          <input id="place" value="London" placeholder="Ex: Camden, London" list="placeSuggestions" autocomplete="off">
+          <datalist id="placeSuggestions"></datalist>
+        </label>
+        <label>
+          Postcode
+          <input id="postcode" placeholder="Ex: SW1A 1AA">
+        </label>
+        <label>
+          Raio em km
+          <input id="radius" type="number" min="0" max="30" value="5">
+        </label>
+        <label>
+          Máximo
+          <input id="limit" type="number" min="5" max="80" value="30">
+        </label>
+        <button id="searchBtn" type="button">Buscar leads</button>
+      </section>
+
+      <section class="filters">
+        <label><input id="filterActive" type="checkbox" checked> Funcionando</label>
+        <label><input id="filterNoSite" type="checkbox"> Sem site</label>
+        <label><input id="filterPhone" type="checkbox"> Com telefone/WhatsApp</label>
+        <label><input id="filterHigh" type="checkbox"> Prioridade alta</label>
+        <label>
+          Busca rápida
+          <input id="textFilter" placeholder="Nome, bairro, nicho">
+        </label>
+        <button id="exportBtn" type="button">Exportar Excel/CSV</button>
+      </section>
+
+      <section class="stats" id="stats">
+        <article><strong>0</strong><span>Leads</span></article>
+        <article><strong>0</strong><span>Sem site</span></article>
+        <article><strong>0</strong><span>Alta prioridade</span></article>
+        <article><strong>0</strong><span>Com contato</span></article>
+      </section>
+
+      <section class="notice" id="notice">
+        Digite uma cidade ou bairro no Reino Unido, escolha um nicho e clique em buscar.
+      </section>
+
+      <section class="results" id="results"></section>
+    </main>
+
+    <template id="leadTemplate">
+      <article class="lead-card">
+        <div class="lead-head">
+          <div>
+            <p class="category"></p>
+            <h2></h2>
+            <p class="address"></p>
+          </div>
+          <div class="score">
+            <strong></strong>
+            <span></span>
+          </div>
+        </div>
+
+        <p class="summary"></p>
+
+        <div class="chips"></div>
+
+        <dl class="details">
+          <div><dt>Site</dt><dd class="site"></dd></div>
+          <div><dt>Telefone</dt><dd class="phone"></dd></div>
+          <div><dt>Horário</dt><dd class="hours"></dd></div>
+        </dl>
+
+        <div class="actions">
+          <a class="whatsapp" target="_self">WhatsApp</a>
+          <a class="instagram" target="_self">Instagram</a>
+          <a class="maps" target="_self">Maps</a>
+          <a class="google" target="_self">Pesquisar</a>
+        </div>
+
+        <div class="message-box">
+          <div>
+            <span>Mensagem pronta</span>
+            <button class="copy" type="button">Copiar</button>
+          </div>
+          <p class="message"></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

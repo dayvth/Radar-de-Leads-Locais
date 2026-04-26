@@ -1,0 +1,12 @@
+{
+  "name": "local-lead-finder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MVP local para encontrar negocios locais com oportunidade de venda de sites.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}
